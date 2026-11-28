@@ -220,7 +220,7 @@ export function Explorer({ win }: { win: WinState }) {
                 title={p.tagline}
                 {...itemProps(p.id, () => openProject(p))}
               >
-                {p.previewOnly && p.thumbImage ? (
+                {p.thumbImage ? (
                   <img
                     src={p.thumbImage}
                     alt={`Hero preview of ${p.title}`}

@@ -68,21 +68,24 @@ function ProjectPreview({ project }: { project: Project }) {
   if (project.previewImage) {
     return (
       <section>
-        {!isWP && <h2 className="w7-h2">Preview - the actual website</h2>}
+        {!isWP && <h2 className="w7-h2">{project.liveUrl ? "Preview - the actual website" : "Preview - workflow screenshot"}</h2>}
         <div className="w7-preview">
-          <div className="w7-preview-bar">
-            <span className="w7-preview-url" title={project.liveUrl}>{project.liveUrl}</span>
-            <button type="button" className="w7-btn w7-btn-default" onClick={() => window.open(project.liveUrl!, "_blank", "noopener,noreferrer")}>
-              Open live site
-            </button>
-          </div>
+          {project.liveUrl && (
+            <div className="w7-preview-bar">
+              <span className="w7-preview-url" title={project.liveUrl}>{project.liveUrl}</span>
+              <button type="button" className="w7-btn w7-btn-default" onClick={() => window.open(project.liveUrl!, "_blank", "noopener,noreferrer")}>
+                Open live site
+              </button>
+            </div>
+          )}
           <div className="w7-preview-zoom">
-            <img src={project.previewImage} alt={`Homepage of ${project.title}`} className="w7-preview-zoomed" style={{ objectFit: "cover" }} />
+            <img src={project.previewImage} alt={project.liveUrl ? `Homepage of ${project.title}` : `Workflow screenshot for ${project.title}`} className="w7-preview-zoomed" style={{ objectFit: "cover" }} />
           </div>
           {!isWP && (
             <p className="w7-p" style={{ fontSize: 11, color: "#6b7c8c", marginTop: 6 }}>
-              This site blocks embedding, so here is a captured view of its real homepage instead of a
-              blank frame. Use “Open live site” to browse it in full.
+              {project.liveUrl
+                ? "This site blocks embedding, so here is a captured view of its real homepage instead of a blank frame. Use “Open live site” to browse it in full."
+                : "Workflow screenshot from the build."}
             </p>
           )}
         </div>
@@ -181,6 +184,15 @@ export function ProjectWindow({ win }: { win: WinState }) {
       <p className="w7-p" style={{ fontSize: 14, color: "#2c5b86", marginBottom: 14 }}>{project.tagline}</p>
 
       <ProjectPreview project={project} />
+
+      {project.extraImages && project.extraImages.length > 0 && (
+        <section style={{ marginTop: 14 }}>
+          <h2 className="w7-h2">More screenshots</h2>
+          {project.extraImages.map((src) => (
+            <img key={src} src={src} alt={`Screenshot for ${project.title}`} style={{ display: "block", width: "100%", border: "1px solid #b9cede", borderRadius: 2, marginTop: 8 }} />
+          ))}
+        </section>
+      )}
 
       <p className="w7-p" style={{ marginTop: 14 }}>{project.description}</p>
 

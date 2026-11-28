@@ -38,6 +38,10 @@ export interface Project {
   /** Captured hero-section screenshot shown as the tile thumbnail in the
    * WordPress folder (Explorer) - the actual site's homepage top. */
   thumbImage?: string;
+  /** Extra screenshots shown below the main preview in the project window
+   * (GHL workflow items that have more than one screenshot on the Notion
+   * page). Distinct from screenshots, which are caption labels. */
+  extraImages?: string[];
   caseStudyUrl?: string;
   githubUrl?: string;
   featured?: boolean;
@@ -1068,6 +1072,8 @@ export const projects: Project[] = [
     result: "A GoHighLevel booking automation, listed in the GHL folder.",
     tags: ["ghl", "automation", "booking"],
     screenshots: [],
+    previewImage: "/preview-wf-book.jpg",
+    thumbImage: "/thumb-wf-book.jpg",
   },
   {
     id: "ghl-noshow",
@@ -1085,6 +1091,8 @@ export const projects: Project[] = [
     result: "A GoHighLevel no-show workflow, listed in the GHL folder.",
     tags: ["ghl", "automation", "nurture"],
     screenshots: [],
+    previewImage: "/preview-wf-noshow.jpg",
+    thumbImage: "/thumb-wf-noshow.jpg",
   },
   {
     id: "ghl-nurture",
@@ -1102,6 +1110,8 @@ export const projects: Project[] = [
     result: "A GoHighLevel lead nurturing system, listed in the GHL folder.",
     tags: ["ghl", "automation", "nurture"],
     screenshots: [],
+    previewImage: "/preview-wf-leadnurture.jpg",
+    thumbImage: "/thumb-wf-leadnurture.jpg",
   },
   {
     id: "ghl-form-hubspot",
@@ -1119,6 +1129,9 @@ export const projects: Project[] = [
     result: "A GoHighLevel, n8n and HubSpot form system, listed in the GHL folder.",
     tags: ["ghl", "automation", "forms"],
     screenshots: [],
+    previewImage: "/preview-wf-form.jpg",
+    thumbImage: "/thumb-wf-form.jpg",
+    extraImages: ["/preview-wf-form-n8n.jpg"],
   },
   {
     id: "ghl-roofing",
@@ -1136,6 +1149,9 @@ export const projects: Project[] = [
     result: "A GoHighLevel roofing automation, listed in the GHL folder.",
     tags: ["ghl", "automation", "roofing"],
     screenshots: [],
+    previewImage: "/preview-wf-roofing.jpg",
+    thumbImage: "/thumb-wf-roofing.jpg",
+    extraImages: ["/preview-wf-roofing-pipeline.jpg"],
   },
 ];
 
