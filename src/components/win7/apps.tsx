@@ -631,7 +631,7 @@ export function RecycleWindow() {
               onClick={() => setSel(item.name)}
               onDoubleClick={() => {
                 if (item.name === "Old Portfolio v1" && oldPortfolio) {
-                  open({ app: "project", title: `${oldPortfolio.title} - Properties`, icon: "document", payload: { projectId: oldPortfolio.id } });
+                  open({ app: "project", title: `${oldPortfolio.title} - Properties`, icon: "document", payload: { projectId: oldPortfolio.id }, max: true });
                 } else {
                   showDialog({ title: item.name, kind: "info", heading: item.name, message: item.note, buttons: [{ label: "OK", primary: true }] });
                 }
@@ -800,7 +800,7 @@ export function BrowserWindow() {
               type="button"
               className="w7-band"
               style={{ textAlign: "left", cursor: "default" }}
-              onClick={() => open({ app: "project", title: `${p.title} - Properties`, icon: "document", payload: { projectId: p.id } })}
+              onClick={() => open({ app: "project", title: `${p.title} - Properties`, icon: "document", payload: { projectId: p.id }, max: true })}
             >
               <MockShot seed={i + 3} height={110} label={p.title} />
               <h2 className="w7-h2" style={{ marginTop: 8 }}>{p.title}</h2>

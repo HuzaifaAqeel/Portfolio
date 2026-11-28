@@ -81,6 +81,8 @@ interface OpenSpec {
   payload?: WinPayload | undefined;
   w?: number | undefined;
   h?: number | undefined;
+  /** Open the window maximized (full screen). Project windows use this. */
+  max?: boolean | undefined;
 }
 
 interface OSValue {
@@ -214,7 +216,14 @@ export function OSProvider({ children }: { children: ReactNode }) {
             ? `project:${w.payload?.projectId}` === dedupeKey
             : `app:${w.app}` === dedupeKey,
         );
-        if (existing) return ws;
+        if (existing) {
+          // Reopening an already-open window that asked for maximized
+          // (project windows) still fills the screen instead of staying small.
+          if (spec.max && !existing.max) {
+            return ws.map((w) => (w.id === existing!.id ? { ...w, max: true } : w));
+          }
+          return ws;
+        }
 
         const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
         const vh = typeof window !== "undefined" ? window.innerHeight : 800;
@@ -233,7 +242,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
           w,
           h,
           min: false,
-          max: mobile,
+          max: spec.max ?? mobile,
           z: zRef.current,
           payload: spec.payload,
           phase: "open",

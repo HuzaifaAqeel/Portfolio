@@ -75,7 +75,7 @@ export function Explorer({ win }: { win: WinState }) {
         : [];
 
   const openProject = (p: Project) =>
-    open({ app: "project", title: `${p.title} - Properties`, icon: "document", payload: { projectId: p.id } });
+    open({ app: "project", title: `${p.title} - Properties`, icon: "document", payload: { projectId: p.id }, max: true });
 
   const itemProps = (id: string, onOpen: () => void) => ({
     "aria-selected": selected === id,

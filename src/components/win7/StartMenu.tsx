@@ -122,7 +122,7 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
           ) : (
             <>
               {results.projects.map((p) => (
-                <button key={p.id} type="button" className="w7-mi" onClick={() => { open({ app: "project", title: `${p.title} - Properties`, icon: "document", payload: { projectId: p.id } }); onClose(); }}>
+                <button key={p.id} type="button" className="w7-mi" onClick={() => { open({ app: "project", title: `${p.title} - Properties`, icon: "document", payload: { projectId: p.id }, max: true }); onClose(); }}>
                   <Icon kind="document" size={20} /> {p.title}
                 </button>
               ))}
