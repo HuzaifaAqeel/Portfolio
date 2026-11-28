@@ -779,6 +779,27 @@ export const projects: Project[] = [
     thumbImage: "/thumb-rafold.jpg",
     previewOnly: true,
   },
+  {
+    id: "web-rippedgrandpa",
+    title: "Ripped Grandpa",
+    category: "web",
+    year: "Client work",
+    tagline: "The Physical Leadership Operating System for men over 40.",
+    description:
+      "Ripped Grandpa, the Physical Leadership Operating System for founders, executives and high-performing men over 40, with a private Physical Leadership Audit application. Listed by Huzaifa for the Web Development folder. Shown here with its live preview.",
+    problem: "A business website, listed in Huzaifa's Web Development portfolio.",
+    solution: "Shown here with its live preview. Open the site from the preview bar to explore it in full.",
+    technologies: ["Website"],
+    role: "Client site in Huzaifa's portfolio.",
+    features: ["Live website preview above", "Open live site from the preview bar"],
+    result: "Live at rippedgrandpa.com, shown here with its live preview.",
+    tags: ["web", "fitness", "coaching"],
+    screenshots: [],
+    liveUrl: "https://www.rippedgrandpa.com/",
+    previewUrl: "https://www.rippedgrandpa.com/",
+    thumbImage: "/thumb-rippedgrandpa.jpg",
+    previewOnly: true,
+  },
 
   // GHL folder (2026-11-28): GoHighLevel builds from Huzaifa's Notion portfolio list.
   // Preview-only with hero tiles where a live preview or captured view exists;
