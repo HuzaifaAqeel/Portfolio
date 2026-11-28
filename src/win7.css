@@ -1262,6 +1262,34 @@
   transform-origin: top left;
   background: #fff;
 }
+/* Full-screen preview (Huzaifa, 2026-11-28): preview-only project windows
+   show nothing but the preview, so the preview stretches to fill the whole
+   window instead of stopping at 420px and leaving white space below it.
+   The zoomed content stays 1/0.9 tall/wide and scaled to 0.9, so it still
+   fills its wrapper exactly at 90% zoom. */
+.w7-preview-fill {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.w7-preview-fill .w7-preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0;
+}
+.w7-preview-fill .w7-preview-zoom {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+.w7-preview-fill .w7-preview-zoomed {
+  height: 111.11%;
+}
 .w7-readme {
   margin-top: 6px;
   max-height: 420px;

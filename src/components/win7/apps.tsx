@@ -27,7 +27,7 @@ import { useOS, type Settings, type WinState } from "./os";
  *   with a note that it has no public live site. Never a fake screenshot.
  * GitHub pages block framing, so they are never iframed; the README fetch
  * uses raw.githubusercontent.com, which serves the file directly. */
-function ProjectPreview({ project }: { project: Project }) {
+function ProjectPreview({ project, fill }: { project: Project; fill?: boolean }) {
   const [frameKey, setFrameKey] = useState(0);
   const [readme, setReadme] = useState<string | null>(null);
   const [readmeState, setReadmeState] = useState<"idle" | "loading" | "done" | "failed">("idle");
@@ -67,7 +67,7 @@ function ProjectPreview({ project }: { project: Project }) {
 
   if (project.previewImage) {
     return (
-      <section>
+      <section className={fill ? "w7-preview-fill" : undefined}>
         {!isWP && <h2 className="w7-h2">{project.liveUrl ? "Preview - the actual website" : "Preview - workflow screenshot"}</h2>}
         <div className="w7-preview">
           {project.liveUrl && (
@@ -95,7 +95,7 @@ function ProjectPreview({ project }: { project: Project }) {
 
   if (project.previewUrl) {
     return (
-      <section>
+      <section className={fill ? "w7-preview-fill" : undefined}>
         {!isWP && <h2 className="w7-h2">Live preview - the actual website</h2>}
         <div className="w7-preview">
           <div className="w7-preview-bar">
@@ -126,7 +126,7 @@ function ProjectPreview({ project }: { project: Project }) {
 
   if (!repo) {
     return (
-      <section>
+      <section className={fill ? "w7-preview-fill" : undefined}>
         <h2 className="w7-h2">Preview</h2>
         <p className="w7-p" style={{ fontSize: 12, color: "#6b7c8c" }}>
           This is a collection of client work rather than a single public site, so there is no single
@@ -138,7 +138,7 @@ function ProjectPreview({ project }: { project: Project }) {
   }
 
   return (
-    <section>
+    <section className={fill ? "w7-preview-fill" : undefined}>
       <h2 className="w7-h2">Preview - actual project README</h2>
       <p className="w7-p" style={{ fontSize: 12, color: "#6b7c8c" }}>
         This project has no public live website, so instead of a mock screenshot here is its real README
@@ -171,8 +171,8 @@ export function ProjectWindow({ win }: { win: WinState }) {
   // result or buttons below it.
   if (project.previewOnly === true) {
     return (
-      <div className="w7-pane" style={{ padding: 0 }}>
-        <ProjectPreview project={project} />
+      <div className="w7-pane" style={{ padding: 0, display: "flex", flexDirection: "column" }}>
+        <ProjectPreview project={project} fill />
       </div>
     );
   }
