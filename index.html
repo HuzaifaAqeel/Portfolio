@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huzaifa Aqeel, Web and AI Developer</title>
+<meta name="description" content="Hover to reveal the rider. Portfolio of Muhammad Huzaifa Aqeel, full-stack web and AI agentic developer.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/hero-front.webp">
+<link rel="preload" as="image" href="assets/hero-back.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/InterTight-400.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/InterTight-500.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/InterTight-600.woff2') format('woff2')}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/Kanit-400.woff2') format('woff2')}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/Kanit-500.woff2') format('woff2')}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/Kanit-600.woff2') format('woff2')}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/Kanit-700.woff2') format('woff2')}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:800;font-display:swap;src:url('assets/fonts/Kanit-800.woff2') format('woff2')}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:900;font-display:swap;src:url('assets/fonts/Kanit-900.woff2') format('woff2')}
+:root{
+  --bg:#070a07; --bg2:#0c120c; --ink:#f4fff4; --muted:#9db3a1; --ghost:#2c3d31;
+  --accent:#4dff8c; --accent-soft:#9dffc0; --accent-ink:#04140a;
+  --gutter:clamp(16px,2.4vw,32px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+.wrap{overflow-x:clip;background:var(--bg)}
+section{scroll-margin-top:70px}
+h1,h2,.kanit{font-family:"Kanit",sans-serif}
+.grad-text{background:linear-gradient(180deg,#4a5d4f 0%,#eaffea 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.big-heading{font-family:"Kanit",sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;text-align:center;font-size:clamp(3rem,12vw,160px)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.25,.1,.25,1),transform .7s cubic-bezier(.25,.1,.25,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-x{opacity:0;transition:opacity .9s cubic-bezier(.25,.1,.25,1),transform .9s cubic-bezier(.25,.1,.25,1)}
+.reveal-x.from-left{transform:translateX(-80px)}
+.reveal-x.from-right{transform:translateX(80px)}
+.reveal-x.in{opacity:1;transform:none}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:var(--gutter);transition:background .3s,backdrop-filter .3s,padding .3s}
+.nav.scrolled{background:rgba(7,10,7,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#19e065,#8dffb0);display:grid;place-items:center;flex:none}
+.brand-mark svg{width:18px;height:18px}
+.links{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.links a:hover{color:var(--ink)}
+.links .cta{background:var(--accent);color:var(--accent-ink);font-weight:600;padding:10px 18px;border-radius:10px;display:inline-flex;gap:6px;align-items:center;transition:transform .2s,background .2s}
+.links .cta:hover{color:var(--accent-ink);background:var(--accent-soft);transform:translateY(-1px)}
+
+/* HERO */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;touch-action:pan-y;cursor:none;
+  background:radial-gradient(60% 55% at 50% 45%,rgba(77,255,140,.16) 0%,rgba(77,255,140,0) 70%),linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%)}
+.marquees{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);z-index:1;pointer-events:none;user-select:none;display:flex;flex-direction:column;gap:clamp(4px,1.2vw,18px)}
+.mrow{display:flex;width:max-content;white-space:nowrap;will-change:transform}
+.mrow span{font-family:"Kanit",sans-serif;font-size:clamp(54px,9.6vw,168px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;padding-right:.3em}
+.mrow.ghost span{color:var(--ghost);font-weight:600}
+.mrow.solid span{color:#fff;font-weight:800}
+.mrow.ghost{animation:slideL 38s linear infinite}
+.mrow.solid{animation:slideR 32s linear infinite}
+@keyframes slideL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes slideR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.figure{position:absolute;left:50%;bottom:0;z-index:2;height:min(94svh,125vw);aspect-ratio:1252/1482;transform:translateX(-50%);pointer-events:none}
+.figure img,.figure canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block}
+.figure img{opacity:0}
+.figure canvas{opacity:0;transition:opacity .8s ease}
+.figure canvas.ready{opacity:1}
+.cursor{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px 4px rgba(77,255,140,.75);opacity:0;transition:opacity .25s}
+.cursor.on{opacity:1}
+.hint{position:absolute;left:var(--gutter);bottom:var(--gutter);z-index:3;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.hint i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px 2px rgba(77,255,140,.8);flex:none}
+.tag{position:absolute;right:var(--gutter);bottom:var(--gutter);z-index:3;font-size:12px;color:var(--ink);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+
+/* SCROLL MARQUEE */
+.scroll-mq{background:var(--bg);padding:clamp(90px,10vw,160px) 0 40px;overflow:hidden}
+.smq-row{display:flex;gap:12px;width:max-content;will-change:transform;padding:6px 0}
+.smq-row img{width:420px;height:270px;object-fit:cover;border-radius:16px;flex:none;background:#10160f}
+
+/* ABOUT */
+.about{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px;overflow:hidden;
+  background:radial-gradient(50% 40% at 50% 40%,rgba(77,255,140,.10),rgba(77,255,140,0) 70%),var(--bg)}
+.about-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(36px,5vw,64px);max-width:900px}
+.about-text{color:#d7e8da;font-weight:500;line-height:1.55;max-width:640px;font-size:clamp(1.05rem,2vw,1.35rem)}
+.about-text .w{white-space:nowrap}
+.about-text .c{opacity:.2}
+.tool-chip{position:absolute;z-index:1;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(157,255,192,.35);color:var(--accent-soft);font-family:"Kanit",sans-serif;font-weight:600;font-size:clamp(13px,1.4vw,18px);letter-spacing:.04em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(77,255,140,.12)}
+.chip-1{top:12%;left:6%}.chip-2{top:34%;left:3%}.chip-3{bottom:16%;left:8%}
+.chip-4{top:12%;right:6%}.chip-5{top:34%;right:3%}.chip-6{bottom:16%;right:8%}
+.contact-btn{display:inline-block;text-decoration:none;border-radius:999px;padding:16px 44px;color:#04140a;font-family:"Kanit",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:15px;
+  background:linear-gradient(123deg,#0a3d1e 0%,#19e065 45%,#8dffb0 100%);outline:2px solid #fff;outline-offset:-5px;
+  box-shadow:0 8px 32px rgba(77,255,140,.35),inset 0 2px 8px rgba(255,255,255,.5);transition:transform .2s,box-shadow .2s}
+.contact-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(77,255,140,.5),inset 0 2px 8px rgba(255,255,255,.5)}
+
+/* SERVICES */
+.services{background:#fff;color:#0c0c0c;border-radius:60px 60px 0 0;padding:clamp(80px,9vw,128px) clamp(20px,4vw,40px);position:relative;z-index:2}
+.services h2{color:#0c0c0c;margin-bottom:clamp(56px,7vw,112px)}
+.svc-list{max-width:1024px;margin:0 auto}
+.svc{display:flex;gap:clamp(20px,4vw,56px);align-items:flex-start;padding:clamp(30px,3.5vw,48px) 0;border-top:1px solid rgba(12,12,12,.15)}
+.svc:last-child{border-bottom:1px solid rgba(12,12,12,.15)}
+.svc-num{font-family:"Kanit",sans-serif;font-weight:900;font-size:clamp(3rem,10vw,140px);line-height:.9;color:#0c0c0c;flex:none;min-width:1.6em}
+.svc h3{font-family:"Kanit",sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(1.1rem,2.2vw,2.1rem);line-height:1.1;margin:.35em 0 .4em}
+.svc p{font-weight:400;line-height:1.6;max-width:42rem;font-size:clamp(.92rem,1.6vw,1.25rem);opacity:.62}
+
+/* PROJECTS */
+.projects{background:var(--bg);border-radius:60px 60px 0 0;margin-top:-56px;position:relative;z-index:3;padding:clamp(80px,9vw,128px) clamp(16px,4vw,40px) 40px}
+.projects .big-heading{margin-bottom:clamp(40px,5vw,72px)}
+.stack-wrap{height:85vh;max-width:1240px;margin:0 auto}
+.feat{position:sticky;top:calc(104px + var(--i)*28px);background:#0a0f0a;border:2px solid rgba(234,255,234,.85);border-radius:60px;padding:clamp(16px,2.4vw,32px);transform-origin:top center;will-change:transform;box-shadow:0 -18px 60px rgba(0,0,0,.55)}
+.feat-top{display:flex;align-items:center;gap:clamp(16px,3vw,40px);margin-bottom:clamp(16px,2vw,28px)}
+.feat-num{font-family:"Kanit",sans-serif;font-weight:900;font-size:clamp(3rem,7.5vw,110px);line-height:.9;color:#fff;flex:none}
+.feat-meta{flex:1;min-width:0}
+.feat-cat{display:block;color:var(--accent-soft);text-transform:uppercase;letter-spacing:.16em;font-size:clamp(10px,1.1vw,13px);font-weight:600;margin-bottom:4px}
+.feat-meta h3{font-family:"Kanit",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.5rem,3.6vw,3rem);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-btn{flex:none;text-decoration:none;border:2px solid rgba(234,255,234,.85);color:#eaffea;border-radius:999px;padding:12px 30px;font-family:"Kanit",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(11px,1.2vw,15px);transition:background .2s,color .2s}
+.live-btn:hover{background:rgba(157,255,192,.14)}
+.feat-images{display:grid;grid-template-columns:40% 1fr;gap:clamp(10px,1.4vw,18px);height:min(56vh,580px)}
+.feat-col{display:grid;grid-template-rows:40% 1fr;gap:clamp(10px,1.4vw,18px);min-height:0}
+.feat-images img{width:100%;height:100%;object-fit:cover;border-radius:44px;display:block;min-height:0;background:#10160f}
+
+/* ALL PROJECTS */
+.all-head{max-width:1240px;margin:clamp(30px,4vw,56px) auto 0;text-align:center}
+.all-head h2{font-family:"Kanit",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2rem,5.5vw,4rem);line-height:1}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px auto 36px;max-width:1240px}
+.tab{appearance:none;border:1px solid rgba(157,255,192,.4);background:transparent;color:var(--muted);border-radius:999px;padding:10px 20px;font-family:"Inter Tight",sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.tab:hover{color:#fff;border-color:var(--accent)}
+.tab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tab .n{opacity:.65;font-weight:500;margin-left:4px}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#0d130d;border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(77,255,140,.55);transform:translateY(-3px)}
+.card.hide{display:none}
+.card-media{aspect-ratio:3/2;overflow:hidden;background:#10160f;flex:none}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px;background:linear-gradient(140deg,#0d2b16 0%,#07130a 60%,#0a1f10 100%)}
+.ph-cat{color:var(--accent);text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:700}
+.ph-title{font-family:"Kanit",sans-serif;font-weight:700;font-size:clamp(18px,1.6vw,24px);line-height:1.15;color:#eaffea}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-top{display:flex;align-items:flex-start;gap:10px}
+.card-top h3{font-size:16px;font-weight:600;line-height:1.3;flex:1}
+.card-arrow{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(157,255,192,.5);display:grid;place-items:center;text-decoration:none;color:var(--accent-soft);font-size:15px;transition:all .2s}
+.card-arrow:hover{background:var(--accent);color:var(--accent-ink)}
+.card-body p{color:var(--muted);font-size:13.5px;line-height:1.5;flex:1}
+.chip{align-self:flex-start;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-soft);border:1px solid rgba(157,255,192,.35);border-radius:999px;padding:4px 10px}
+
+/* CONTACT */
+.contact{background:radial-gradient(55% 45% at 50% 30%,rgba(77,255,140,.13),rgba(77,255,140,0) 70%),var(--bg);text-align:center;padding:clamp(90px,10vw,150px) 20px 0}
+.contact h2{font-size:clamp(2.4rem,7.5vw,6.5rem);max-width:1100px;margin:0 auto}
+.contact p{color:var(--muted);margin:26px auto 40px;max-width:560px;line-height:1.6;font-size:clamp(1rem,1.6vw,1.15rem)}
+.contact-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:900px;margin:0 auto}
+.cbtn{text-decoration:none;border:1.5px solid rgba(157,255,192,.55);color:#eaffea;border-radius:999px;padding:14px 30px;font-family:"Kanit",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:14px;transition:all .2s}
+.cbtn:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cbtn.solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cbtn.solid:hover{background:var(--accent-soft)}
+footer{margin-top:clamp(70px,8vw,110px);border-top:1px solid rgba(255,255,255,.09);padding:26px var(--gutter) 34px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;color:var(--muted);font-size:13.5px;text-align:left}
+footer nav{display:flex;gap:22px}
+footer a{text-decoration:none;color:var(--muted)}
+footer a:hover{color:#fff}
+
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.tool-chip{padding:8px 14px}}
+@media (max-width:720px){
+  .links a:not(.cta){display:none}
+  .links .cta{padding:9px 14px;font-size:13px}
+  .brand{font-size:14px}.brand-mark{width:30px;height:30px;border-radius:8px}
+  .hero{cursor:auto}
+  .marquees{transform:translateY(-62%)}
+  .figure{height:min(80svh,150vw)}
+  .tag{display:none}
+  .hint{left:50%;transform:translateX(-50%);bottom:18px;background:rgba(10,16,10,.72);padding:8px 14px;border-radius:999px;color:var(--ink);white-space:nowrap;backdrop-filter:blur(8px)}
+  .services{border-radius:40px 40px 0 0}
+  .projects{border-radius:40px 40px 0 0;margin-top:-40px}
+  .feat{border-radius:36px;top:calc(84px + var(--i)*18px)}
+  .feat-images{height:44vh}
+  .feat-images img{border-radius:26px}
+  .live-btn{padding:9px 16px}
+  .smq-row img{width:300px;height:193px}
+  .chip-2,.chip-5{display:none}
+  .chip-1{left:4%;top:8%}.chip-4{right:4%;top:8%}
+  .chip-3{left:4%;bottom:7%}.chip-6{right:4%;bottom:7%}
+  footer{justify-content:center;text-align:center}
+}
+@media (max-width:540px){.grid{grid-template-columns:1fr}.svc{flex-direction:column;gap:8px}.svc-num{font-size:64px}}
+@media (hover:none){.cursor{display:none}}
+@media (prefers-reduced-motion:reduce){.mrow{animation-duration:120s}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#04140a"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+    Huzaifa Aqeel
+  </a>
+  <nav class="links">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a>
+    <a class="cta" href="#contact">Say hi! <span aria-hidden="true">&#8599;</span></a>
+  </nav>
+</header>
+
+<section class="hero" id="hero" aria-label="Hover to reveal the rider">
+  <div class="marquees" aria-hidden="true">
+    <div class="mrow ghost"><span>AI Agents Automation</span><span>AI Agents Automation</span><span>AI Agents Automation</span><span>AI Agents Automation</span></div>
+    <div class="mrow solid"><span>Build Bold Ship Faster</span><span>Build Bold Ship Faster</span><span>Build Bold Ship Faster</span><span>Build Bold Ship Faster</span></div>
+  </div>
+  <div class="figure" id="figure">
+    <img id="front" alt="Muhammad Huzaifa Aqeel in a grey suit" src="assets/hero-front.webp">
+    <canvas id="reveal" aria-hidden="true"></canvas>
+  </div>
+  <p class="hint"><i></i><span id="hintText">Move your cursor to suit up</span></p>
+  <span class="tag">Huzaifa &middot; Portfolio</span>
+</section>
+<div class="cursor" id="cursor"></div>
+
+<section class="scroll-mq" id="scrollMq" aria-hidden="true">
+  <div class="smq-row" id="smq1"><img src="assets/feat-xavelight-1.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-rippedgrandpa.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-fitness.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-whatsapp-agent.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-halohouse.jpg" alt="" loading="lazy"><img src="assets/feat-dishlens-1.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-invisalign.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-restaurant-agent.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-rafold.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-solar.jpg" alt="" loading="lazy"><img src="assets/feat-clubx-1.jpg" alt="" loading="lazy"><img src="assets/feat-xavelight-1.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-rippedgrandpa.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-fitness.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-whatsapp-agent.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-halohouse.jpg" alt="" loading="lazy"><img src="assets/feat-dishlens-1.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-invisalign.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-restaurant-agent.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-rafold.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-solar.jpg" alt="" loading="lazy"><img src="assets/feat-clubx-1.jpg" alt="" loading="lazy"><img src="assets/feat-xavelight-1.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-rippedgrandpa.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-fitness.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-whatsapp-agent.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-halohouse.jpg" alt="" loading="lazy"><img src="assets/feat-dishlens-1.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-invisalign.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-restaurant-agent.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-rafold.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-solar.jpg" alt="" loading="lazy"><img src="assets/feat-clubx-1.jpg" alt="" loading="lazy"></div>
+  <div class="smq-row" id="smq2"><img src="assets/proj/thumb-triminage.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-instagram-dm-automation.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-homeval.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-recoverybuddy.jpg" alt="" loading="lazy"><img src="assets/feat-xavelight-2.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-dexscreener-extractor.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-celestialspring.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-nutrition.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-socialdirections.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-storyteller-telegram.jpg" alt="" loading="lazy"><img src="assets/feat-dishlens-2.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-triminage.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-instagram-dm-automation.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-homeval.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-recoverybuddy.jpg" alt="" loading="lazy"><img src="assets/feat-xavelight-2.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-dexscreener-extractor.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-celestialspring.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-nutrition.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-socialdirections.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-storyteller-telegram.jpg" alt="" loading="lazy"><img src="assets/feat-dishlens-2.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-triminage.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-instagram-dm-automation.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-homeval.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-recoverybuddy.jpg" alt="" loading="lazy"><img src="assets/feat-xavelight-2.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-dexscreener-extractor.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-celestialspring.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-ghl-nutrition.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-socialdirections.jpg" alt="" loading="lazy"><img src="assets/proj/thumb-n8n-storyteller-telegram.jpg" alt="" loading="lazy"><img src="assets/feat-dishlens-2.jpg" alt="" loading="lazy"></div>
+</section>
+
+<section class="about" id="about">
+  <span class="tool-chip chip-1 reveal-x from-left">React</span>
+  <span class="tool-chip chip-2 reveal-x from-left" style="transition-delay:.1s">Python</span>
+  <span class="tool-chip chip-3 reveal-x from-left" style="transition-delay:.2s">LangChain</span>
+  <span class="tool-chip chip-4 reveal-x from-right">n8n</span>
+  <span class="tool-chip chip-5 reveal-x from-right" style="transition-delay:.1s">GoHighLevel</span>
+  <span class="tool-chip chip-6 reveal-x from-right" style="transition-delay:.2s">WordPress</span>
+  <div class="about-inner">
+    <h2 class="big-heading grad-text reveal">About me</h2>
+    <p class="about-text" id="aboutText">I am Muhammad Huzaifa Aqeel, a full-stack web developer and AI agentic developer from Rawalpindi, Pakistan, working with clients worldwide. I build websites, AI agents and automation systems with React, Python, LangChain, n8n and GoHighLevel, and I founded XaveLight, my AI automation agency. Let's build something incredible together!</p>
+    <a class="contact-btn reveal" href="#contact">Contact Me</a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2 class="big-heading reveal">Services</h2>
+  <div class="svc-list"><div class="svc reveal" style="transition-delay:0.0s"><div class="svc-num">01</div><div><h3>Web Development</h3><p>Fast, modern websites and web apps built with React and WordPress, designed to look sharp and turn visitors into customers.</p></div></div>
+<div class="svc reveal" style="transition-delay:0.1s"><div class="svc-num">02</div><div><h3>AI Agents and Automation</h3><p>AI agents that answer, qualify and follow up on their own, wired into your tools with n8n, LangChain and voice agents.</p></div></div>
+<div class="svc reveal" style="transition-delay:0.2s"><div class="svc-num">03</div><div><h3>GoHighLevel Systems</h3><p>Funnels, pipelines and follow-up workflows inside GoHighLevel that capture leads and book calls around the clock.</p></div></div>
+<div class="svc reveal" style="transition-delay:0.30000000000000004s"><div class="svc-num">04</div><div><h3>WordPress</h3><p>WordPress and WooCommerce sites with clean design, speed, SEO and security handled end to end.</p></div></div>
+<div class="svc reveal" style="transition-delay:0.4s"><div class="svc-num">05</div><div><h3>n8n Workflows</h3><p>Custom n8n automations connecting your apps, from WhatsApp and Instagram agents to email, CRM and reporting flows.</p></div></div></div>
+</section>
+
+<section class="projects" id="projects">
+  <h2 class="big-heading grad-text reveal">Projects</h2>
+  <div class="stack-wrap"><article class="feat" data-index="0" style="--i:0">
+    <div class="feat-top"><div class="feat-num">01</div>
+      <div class="feat-meta"><span class="feat-cat">AI Automation Agency</span><h3>XaveLight</h3></div>
+      <a class="live-btn" href="https://xavelight.com" target="_blank" rel="noopener">Live Project</a></div>
+    <div class="feat-images">
+      <div class="feat-col">
+        <img src="assets/feat-xavelight-1.jpg" alt="XaveLight homepage" loading="lazy">
+        <img src="assets/feat-xavelight-2.jpg" alt="XaveLight section" loading="lazy">
+      </div>
+      <img class="feat-tall" src="assets/feat-xavelight-3.jpg" alt="XaveLight detail" loading="lazy">
+    </div></article></div>
+<div class="stack-wrap"><article class="feat" data-index="1" style="--i:1">
+    <div class="feat-top"><div class="feat-num">02</div>
+      <div class="feat-meta"><span class="feat-cat">Gym, Snooker and Games, Islamabad</span><h3>Club X</h3></div>
+      <a class="live-btn" href="https://clubxh13.com/" target="_blank" rel="noopener">Live Project</a></div>
+    <div class="feat-images">
+      <div class="feat-col">
+        <img src="assets/feat-clubx-1.jpg" alt="Club X homepage" loading="lazy">
+        <img src="assets/feat-clubx-2.jpg" alt="Club X section" loading="lazy">
+      </div>
+      <img class="feat-tall" src="assets/feat-clubx-3.jpg" alt="Club X detail" loading="lazy">
+    </div></article></div>
+<div class="stack-wrap"><article class="feat" data-index="2" style="--i:2">
+    <div class="feat-top"><div class="feat-num">03</div>
+      <div class="feat-meta"><span class="feat-cat">3D and AR Restaurant Menus</span><h3>DishLens</h3></div>
+      <a class="live-btn" href="https://dishlens.app/" target="_blank" rel="noopener">Live Project</a></div>
+    <div class="feat-images">
+      <div class="feat-col">
+        <img src="assets/feat-dishlens-1.jpg" alt="DishLens homepage" loading="lazy">
+        <img src="assets/feat-dishlens-2.jpg" alt="DishLens section" loading="lazy">
+      </div>
+      <img class="feat-tall" src="assets/feat-dishlens-3.jpg" alt="DishLens detail" loading="lazy">
+    </div></article></div>
+
+  <div class="all-head reveal">
+    <h2>All <span class="grad-text">Projects</span></h2>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-filter="all">All<span class="n">74</span></button>
+    <button class="tab" data-filter="web">Web Development<span class="n">11</span></button>
+    <button class="tab" data-filter="wordpress">WordPress<span class="n">11</span></button>
+    <button class="tab" data-filter="ai">AI and Automation<span class="n">34</span></button>
+    <button class="tab" data-filter="ghl">GHL<span class="n">18</span></button>
+  </div>
+  <div class="grid" id="grid"><article class="card reveal" data-cat="web">
+      <div class="card-media"><img src="assets/proj/thumb-xavelight.jpg" alt="XaveLight - AI Automation Agency screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>XaveLight - AI Automation Agency</h3><a class="card-arrow" href="https://xavelight.com" target="_blank" rel="noopener" aria-label="Open XaveLight - AI Automation Agency">&#8599;</a></div>
+      <p>Founder-built agency site for AI automation, voice agents and funnels</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="web">
+      <div class="card-media"><div class="ph"><span class="ph-cat">Web Development</span><span class="ph-title">Pathfinder AI - Career Guidance Platform</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>Pathfinder AI - Career Guidance Platform</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/Pathfinder" target="_blank" rel="noopener" aria-label="Open Pathfinder AI - Career Guidance Platform">&#8599;</a></div>
+      <p>Careers, learning roadmaps, resume analysis, jobs and an AI coach</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="web">
+      <div class="card-media"><div class="ph"><span class="ph-cat">Web Development</span><span class="ph-title">Wizards Detailing - Business Website &amp; Platform</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>Wizards Detailing - Business Website &amp; Platform</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/Wizards-Detailing" target="_blank" rel="noopener" aria-label="Open Wizards Detailing - Business Website &amp; Platform">&#8599;</a></div>
+      <p>Car detailing business site with services, booking and admin</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="web">
+      <div class="card-media"><div class="ph"><span class="ph-cat">Web Development</span><span class="ph-title">AURA Robot System - Face-Recognition Attendance</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>AURA Robot System - Face-Recognition Attendance</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/Aura-Bot" target="_blank" rel="noopener" aria-label="Open AURA Robot System - Face-Recognition Attendance">&#8599;</a></div>
+      <p>University attendance with face recognition and a web admin panel</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="web">
+      <div class="card-media"><img src="assets/proj/thumb-clubx.jpg" alt="Club X screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Club X</h3><a class="card-arrow" href="https://clubxh13.com/" target="_blank" rel="noopener" aria-label="Open Club X">&#8599;</a></div>
+      <p>24/7 Gym, Snooker &amp; Games in H-13 Islamabad.</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="web">
+      <div class="card-media"><img src="assets/proj/thumb-dishlens.jpg" alt="DishLens screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>DishLens</h3><a class="card-arrow" href="https://dishlens.app/" target="_blank" rel="noopener" aria-label="Open DishLens">&#8599;</a></div>
+      <p>3D &amp; AR Digital Menus for Restaurants.</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="web">
+      <div class="card-media"><img src="assets/proj/thumb-triminage.jpg" alt="Triminage screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Triminage</h3><a class="card-arrow" href="https://www.triminage.com/" target="_blank" rel="noopener" aria-label="Open Triminage">&#8599;</a></div>
+      <p>AI-powered web and mobile products, end to end.</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="web">
+      <div class="card-media"><img src="assets/proj/thumb-socialdirections.jpg" alt="Social Directions Agency screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Social Directions Agency</h3><a class="card-arrow" href="https://socialdirectionsagency.com/" target="_blank" rel="noopener" aria-label="Open Social Directions Agency">&#8599;</a></div>
+      <p>Growing Client Revenue With Digital Marketing.</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="web">
+      <div class="card-media"><img src="assets/proj/thumb-recoverybuddy.jpg" alt="Recovery Buddy screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Recovery Buddy</h3><a class="card-arrow" href="https://recoverybuddy.co.uk/" target="_blank" rel="noopener" aria-label="Open Recovery Buddy">&#8599;</a></div>
+      <p>24/7 UK Towing &amp; Vehicle Recovery.</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="web">
+      <div class="card-media"><img src="assets/proj/thumb-rafold.jpg" alt="Rafold screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Rafold</h3><a class="card-arrow" href="https://rafold.com/" target="_blank" rel="noopener" aria-label="Open Rafold">&#8599;</a></div>
+      <p>Crafted In Pure Leather | Slim Bifold Wallets.</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="web">
+      <div class="card-media"><img src="assets/proj/thumb-rippedgrandpa.jpg" alt="Ripped Grandpa screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Ripped Grandpa</h3><a class="card-arrow" href="https://www.rippedgrandpa.com/" target="_blank" rel="noopener" aria-label="Open Ripped Grandpa">&#8599;</a></div>
+      <p>The Physical Leadership Operating System for men over 40.</p><span class="chip">Web Development</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-halohouse.jpg" alt="HaloHouse screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>HaloHouse</h3><a class="card-arrow" href="https://halohouse.agency" target="_blank" rel="noopener" aria-label="Open HaloHouse">&#8599;</a></div>
+      <p>Smarter Marketing. More Leads. Real Growth.</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-buzful.jpg" alt="Buzful screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Buzful</h3><a class="card-arrow" href="https://www.buzful.com/" target="_blank" rel="noopener" aria-label="Open Buzful">&#8599;</a></div>
+      <p>Client website listed on Huzaifa&#x27;s HeyLink.</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-aarecovery.jpg" alt="AA Recovery and Transport screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>AA Recovery and Transport</h3><a class="card-arrow" href="https://aarecoveryandtransport.com" target="_blank" rel="noopener" aria-label="Open AA Recovery and Transport">&#8599;</a></div>
+      <p>Recovery and transport services website.</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-assignmentmakerpro.jpg" alt="Assignment Maker Pro screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Assignment Maker Pro</h3><a class="card-arrow" href="https://assignmentmakerpro.com" target="_blank" rel="noopener" aria-label="Open Assignment Maker Pro">&#8599;</a></div>
+      <p>Assignment services website.</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-celestialspring.jpg" alt="Celestial Spring Real Estate screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Celestial Spring Real Estate</h3><a class="card-arrow" href="https://celestialspringrealestate.com" target="_blank" rel="noopener" aria-label="Open Celestial Spring Real Estate">&#8599;</a></div>
+      <p>Real estate website.</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-gemuro.jpg" alt="Gemuro screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Gemuro</h3><a class="card-arrow" href="https://gemuro.com" target="_blank" rel="noopener" aria-label="Open Gemuro">&#8599;</a></div>
+      <p>Online store listed on Huzaifa&#x27;s HeyLink.</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-purejoy.jpg" alt="Pure Joy screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Pure Joy</h3><a class="card-arrow" href="https://www.purejoy.pk" target="_blank" rel="noopener" aria-label="Open Pure Joy">&#8599;</a></div>
+      <p>Pure Joy website (purejoy.pk).</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-apkshop.jpg" alt="APK Shop screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>APK Shop</h3><a class="card-arrow" href="https://apkshop.com.pk" target="_blank" rel="noopener" aria-label="Open APK Shop">&#8599;</a></div>
+      <p>APK Shop website (apkshop.com.pk).</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-endurapaint.jpg" alt="Endura Paint screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Endura Paint</h3><a class="card-arrow" href="https://www.endurapaint.com" target="_blank" rel="noopener" aria-label="Open Endura Paint">&#8599;</a></div>
+      <p>Leading manufacturer of epoxy and polyurethane.</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-guardiannw.jpg" alt="Guardian NorthWest screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Guardian NorthWest</h3><a class="card-arrow" href="https://guardiannw.uk" target="_blank" rel="noopener" aria-label="Open Guardian NorthWest">&#8599;</a></div>
+      <p>Guardian NorthWest website.</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="wordpress">
+      <div class="card-media"><img src="assets/proj/thumb-texastulsa.jpg" alt="Texas Tulsa Connection screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Texas Tulsa Connection</h3><a class="card-arrow" href="https://texastulsaconnection.com" target="_blank" rel="noopener" aria-label="Open Texas Tulsa Connection">&#8599;</a></div>
+      <p>Your Ultimate Shopping Destination.</p><span class="chip">WordPress</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><div class="ph"><span class="ph-cat">AI and Automation</span><span class="ph-title">Multi-Agent Orchestration Platform</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>Multi-Agent Orchestration Platform</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/Multi-Agent-Orchestration" target="_blank" rel="noopener" aria-label="Open Multi-Agent Orchestration Platform">&#8599;</a></div>
+      <p>Reliability-first multi-agent platform on an 18-node LangGraph graph</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><div class="ph"><span class="ph-cat">AI and Automation</span><span class="ph-title">Hybrid RAG Lab</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>Hybrid RAG Lab</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/Hybrid-RAG-Lab" target="_blank" rel="noopener" aria-label="Open Hybrid RAG Lab">&#8599;</a></div>
+      <p>BM25 + Milvus dense retrieval, fused with RRF and reranked</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><div class="ph"><span class="ph-cat">AI and Automation</span><span class="ph-title">Agentic Text-to-SQL</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>Agentic Text-to-SQL</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/Agentic-Text-to-SQL" target="_blank" rel="noopener" aria-label="Open Agentic Text-to-SQL">&#8599;</a></div>
+      <p>One execute_sql tool, a frontier model, and self-correcting SQL</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><div class="ph"><span class="ph-cat">AI and Automation</span><span class="ph-title">MCP Framework (Python)</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>MCP Framework (Python)</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/MCP-Framework-Python" target="_blank" rel="noopener" aria-label="Open MCP Framework (Python)">&#8599;</a></div>
+      <p>Minimal, spec-faithful framework for MCP servers and clients</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><div class="ph"><span class="ph-cat">AI and Automation</span><span class="ph-title">MultiPDF RAG Chatbot</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>MultiPDF RAG Chatbot</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/MultiPDF-RAG-Chatbot" target="_blank" rel="noopener" aria-label="Open MultiPDF RAG Chatbot">&#8599;</a></div>
+      <p>Chat with multiple PDFs, with citations per document</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><div class="ph"><span class="ph-cat">AI and Automation</span><span class="ph-title">YoutubeRAG - Chat with YouTube Videos</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>YoutubeRAG - Chat with YouTube Videos</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/YoutubeRAG" target="_blank" rel="noopener" aria-label="Open YoutubeRAG - Chat with YouTube Videos">&#8599;</a></div>
+      <p>Paste a YouTube link or upload, get the transcript, then ask questions</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><div class="ph"><span class="ph-cat">AI and Automation</span><span class="ph-title">Realtime Voice Assistant</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>Realtime Voice Assistant</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/Realtime-Voice-Assistant" target="_blank" rel="noopener" aria-label="Open Realtime Voice Assistant">&#8599;</a></div>
+      <p>Voice pipeline: VAD, Groq Whisper, Llama responses, ElevenLabs speech</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><div class="ph"><span class="ph-cat">AI and Automation</span><span class="ph-title">Agent Red-Team Eval</span></div></div>
+      <div class="card-body"><div class="card-top"><h3>Agent Red-Team Eval</h3><a class="card-arrow" href="https://github.com/HuzaifaAqeel/Agent-Red-Team-Eval" target="_blank" rel="noopener" aria-label="Open Agent Red-Team Eval">&#8599;</a></div>
+      <p>280+ prompt-injection and tool-exfiltration probes for AI agents</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-chat-agent-memory.jpg" alt="AI Chat Agent with Memory and Search screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>AI Chat Agent with Memory and Search</h3></div>
+      <p>An AI chat agent with memory and web search.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-tiktok-shorts-generator.jpg" alt="AI TikTok YouTube Shorts Reel Generator screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>AI TikTok YouTube Shorts Reel Generator</h3></div>
+      <p>An n8n workflow that generates short-form reels.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-storyteller-telegram.jpg" alt="AI Storyteller for Telegram screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>AI Storyteller for Telegram</h3></div>
+      <p>An n8n storyteller that writes, voices and illustrates stories on Telegram.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-wordpress-article-creator.jpg" alt="AI WordPress Article Creator screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>AI WordPress Article Creator</h3></div>
+      <p>An n8n workflow that writes and publishes WordPress articles.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-chatgpt-image-gen.jpg" alt="ChatGPT Image Generation to Google Drive and Sheets screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>ChatGPT Image Generation to Google Drive and Sheets</h3></div>
+      <p>An n8n workflow that generates images and files them in Drive and Sheets.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-email-classifier.jpg" alt="Email Classifier screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Email Classifier</h3></div>
+      <p>An n8n agent that reads Gmail and labels it automatically.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-gmail-news-linkedin.jpg" alt="Gmail News to LinkedIn screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Gmail News to LinkedIn</h3></div>
+      <p>An n8n workflow that turns Gmail news into LinkedIn posts.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-slack-agent.jpg" alt="Slack Agent screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Slack Agent</h3></div>
+      <p>An n8n agent that answers and posts in Slack.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-supabase-vector-db.jpg" alt="Supabase Vector Database screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Supabase Vector Database</h3></div>
+      <p>An n8n agent that answers from a Supabase vector database.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-youtube-video-analysis.jpg" alt="YouTube Video Analysis screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>YouTube Video Analysis</h3></div>
+      <p>An n8n workflow that analyses YouTube videos.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-youtube-trend-finder.jpg" alt="YouTube Trend Finder screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>YouTube Trend Finder</h3></div>
+      <p>An n8n workflow that finds trending YouTube topics.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-customer-feedback.jpg" alt="Customer Feedback Agent screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Customer Feedback Agent</h3></div>
+      <p>An n8n agent that collects and organises customer feedback.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-dexscreener-extractor.jpg" alt="Dexscreener Token Extractor screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Dexscreener Token Extractor</h3></div>
+      <p>A Telegram bot that finds new Solana pairs on Dexscreener.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-elevenlabs-voice-agent.jpg" alt="ElevenLabs Customer Support Voice Agent screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>ElevenLabs Customer Support Voice Agent</h3></div>
+      <p>An ElevenLabs voice agent for customer support.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-email-serpapi-agent.jpg" alt="Email and SerpAPI Agent screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Email and SerpAPI Agent</h3></div>
+      <p>An n8n email agent with SerpAPI search.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-firebase-app.jpg" alt="Firebase App with n8n screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Firebase App with n8n</h3></div>
+      <p>A Firebase app with an n8n AI agent behind it.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-gmail-labeling.jpg" alt="Gmail Labeling screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Gmail Labeling</h3></div>
+      <p>An n8n workflow that labels Gmail automatically.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-instagram-dm-automation.jpg" alt="Instagram DM Automation screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Instagram DM Automation</h3></div>
+      <p>An Instagram shop assistant that answers DMs and takes orders.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-lovable-automation.jpg" alt="Lovable App Automation screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Lovable App Automation</h3></div>
+      <p>A Lovable app automated with n8n and Supabase.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-mailchimp-classifier.jpg" alt="Mailchimp Classifier screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Mailchimp Classifier</h3></div>
+      <p>An n8n workflow that classifies Mailchimp contacts.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-openweather-onboarding.jpg" alt="OpenWeather and Client Onboarding Workflow screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>OpenWeather and Client Onboarding Workflow</h3></div>
+      <p>An n8n client onboarding workflow with a Qdrant knowledge base.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-pinecone-agent.jpg" alt="Pinecone Vector Database Agent screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Pinecone Vector Database Agent</h3></div>
+      <p>An n8n agent that answers from a Pinecone vector database.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-reddit-agent.jpg" alt="Reddit AI Agent screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Reddit AI Agent</h3></div>
+      <p>An n8n agent that reads Reddit and works with what it finds.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-restaurant-agent.jpg" alt="Restaurant Agent screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Restaurant Agent</h3></div>
+      <p>A restaurant agent that shares the menu and takes orders on WhatsApp.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-whatsapp-agent.jpg" alt="WhatsApp Agent screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>WhatsApp Agent</h3></div>
+      <p>A WhatsApp agent that answers text, audio and images.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ai">
+      <div class="card-media"><img src="assets/proj/thumb-n8n-youtube-transcript-extractor.jpg" alt="YouTube Transcript Extractor screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>YouTube Transcript Extractor</h3></div>
+      <p>An n8n workflow that extracts YouTube transcripts.</p><span class="chip">AI and Automation</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-ghl-fitness.jpg" alt="Fitness Consultation Funnel screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Fitness Consultation Funnel</h3><a class="card-arrow" href="https://app.gohighlevel.com/v2/preview/fruzBV6pXhx1dXXgYn4g?notrack=true" target="_blank" rel="noopener" aria-label="Open Fitness Consultation Funnel">&#8599;</a></div>
+      <p>GoHighLevel funnel for booking fitness consultations.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-ghl-teeth.jpg" alt="Teeth Whitening Offer Funnel screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Teeth Whitening Offer Funnel</h3><a class="card-arrow" href="https://sites.leadconnectorhq.com/preview/tm0nhCrWTqrMhsB6wpVU?notrack=true" target="_blank" rel="noopener" aria-label="Open Teeth Whitening Offer Funnel">&#8599;</a></div>
+      <p>50% OFF Teeth Whitening in Frisco, TX. Book your brighter smile.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-ghl-invisalign.jpg" alt="High-Ticket Invisalign Qualification Funnel screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>High-Ticket Invisalign Qualification Funnel</h3><a class="card-arrow" href="https://sites.leadconnectorhq.com/preview/qO8q7fYTBaAD0WXyvhME?notrack=true" target="_blank" rel="noopener" aria-label="Open High-Ticket Invisalign Qualification Funnel">&#8599;</a></div>
+      <p>Qualification funnel for high-ticket Invisalign consultations.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-ghl-homeval.jpg" alt="Home Valuation Funnel screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Home Valuation Funnel</h3><a class="card-arrow" href="https://app.gohighlevel.com/v2/preview/8cMfF63KzI4a6n8zWUGF?notrack=true" target="_blank" rel="noopener" aria-label="Open Home Valuation Funnel">&#8599;</a></div>
+      <p>GoHighLevel funnel for home valuations.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-ghl-weightloss.jpg" alt="Weight Loss Assessment Funnel screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Weight Loss Assessment Funnel</h3><a class="card-arrow" href="https://app.gohighlevel.com/v2/preview/FIWzsvRQ9wP9Fz8ShBe7?notrack=true" target="_blank" rel="noopener" aria-label="Open Weight Loss Assessment Funnel">&#8599;</a></div>
+      <p>GoHighLevel funnel for qualifying weight loss leads.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-ghl-solar.jpg" alt="Free Quote Solar Funnel screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Free Quote Solar Funnel</h3><a class="card-arrow" href="https://app.gohighlevel.com/v2/preview/ApL22KOaierJxm7B90sB?notrack=true" target="_blank" rel="noopener" aria-label="Open Free Quote Solar Funnel">&#8599;</a></div>
+      <p>GoHighLevel funnel for free solar quotes, built for ads.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-ghl-nutrition.jpg" alt="High-Ticket Nutrition Coaching Lead &amp; Application Funnel screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>High-Ticket Nutrition Coaching Lead &amp; Application Funnel</h3><a class="card-arrow" href="https://app.gohighlevel.com/v2/preview/DA05sRU5orKKh4eZ6y2F?notrack=true" target="_blank" rel="noopener" aria-label="Open High-Ticket Nutrition Coaching Lead &amp; Application Funnel">&#8599;</a></div>
+      <p>Lead and application funnel for high-ticket nutrition coaching.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-ghl-accounting.jpg" alt="Accounting Firm Growth Blueprint screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Accounting Firm Growth Blueprint</h3><a class="card-arrow" href="https://app.gohighlevel.com/v2/preview/8M95h8kDCnChThf4XkqJ?notrack=true" target="_blank" rel="noopener" aria-label="Open Accounting Firm Growth Blueprint">&#8599;</a></div>
+      <p>GoHighLevel funnel for accounting firm growth.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-fatloss.jpg" alt="Fat Loss Coaching Funnel - Cal.com Integration screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Fat Loss Coaching Funnel - Cal.com Integration</h3><a class="card-arrow" href="https://preview-1778002251896258350.vibepreview.com/" target="_blank" rel="noopener" aria-label="Open Fat Loss Coaching Funnel - Cal.com Integration">&#8599;</a></div>
+      <p>Fat loss coaching funnel with Cal.com booking for free consultations.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-realestate.jpg" alt="Real Estate Funnel screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Real Estate Funnel</h3><a class="card-arrow" href="https://preview-1778167453772157373.vibepreview.com/" target="_blank" rel="noopener" aria-label="Open Real Estate Funnel">&#8599;</a></div>
+      <p>Real estate funnel with booking system and pipeline stages.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-accessmedical.jpg" alt="Access Medical and Health Clinic screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Access Medical and Health Clinic</h3><a class="card-arrow" href="https://accessmedicalandhealth.com/home" target="_blank" rel="noopener" aria-label="Open Access Medical and Health Clinic">&#8599;</a></div>
+      <p>Primary and urgent care clinic in Mt. Pleasant, UT, on GoHighLevel.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-lifetime.jpg" alt="Lifetime Family Dental, Kaysville, UT screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Lifetime Family Dental, Kaysville, UT</h3><a class="card-arrow" href="https://lifetimefd.com/home" target="_blank" rel="noopener" aria-label="Open Lifetime Family Dental, Kaysville, UT">&#8599;</a></div>
+      <p>Family dental clinic website on GoHighLevel.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-visionexpress.jpg" alt="Vision Express Eye Clinic - Appointment System screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Vision Express Eye Clinic - Appointment System</h3><a class="card-arrow" href="https://thevisionexpress.com/" target="_blank" rel="noopener" aria-label="Open Vision Express Eye Clinic - Appointment System">&#8599;</a></div>
+      <p>Appointment system for Vision Express Eye Clinic, Houston.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-wf-book.jpg" alt="Books Appointments Automatically screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Books Appointments Automatically</h3></div>
+      <p>GoHighLevel workflow that books appointments automatically.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-wf-noshow.jpg" alt="No Show Workflow screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>No Show Workflow</h3></div>
+      <p>GoHighLevel no-show nurture workflow.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-wf-leadnurture.jpg" alt="Lead Nurturing System screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Lead Nurturing System</h3></div>
+      <p>GoHighLevel lead nurturing system.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-wf-form.jpg" alt="GHL Form Submission with n8n and HubSpot screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>GHL Form Submission with n8n and HubSpot</h3></div>
+      <p>GoHighLevel forms wired to n8n and HubSpot with a proper nurture system.</p><span class="chip">GHL</span></div></article>
+<article class="card reveal" data-cat="ghl">
+      <div class="card-media"><img src="assets/proj/thumb-wf-roofing.jpg" alt="Roofing Business Automations screenshot" loading="lazy"></div>
+      <div class="card-body"><div class="card-top"><h3>Roofing Business Automations</h3></div>
+      <p>GoHighLevel opportunities and workflows for a roofing business.</p><span class="chip">GHL</span></div></article></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="big-heading grad-text reveal">Let's build something incredible</h2>
+  <p class="reveal">Have a website, an AI agent or an automation system in mind? Reach out on any channel below and let's talk about it.</p>
+  <div class="contact-btns reveal">
+    <a class="cbtn solid" href="mailto:huzaifaa.aqeel@gmail.com">Email Me</a>
+    <a class="cbtn" href="https://wa.me/923305979548" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="cbtn" href="https://www.linkedin.com/in/ai-huzaifa-aqeel" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="cbtn" href="https://github.com/HuzaifaAqeel" target="_blank" rel="noopener">GitHub</a>
+    <a class="cbtn" href="assets/Huzaifa_FullStack_Web_Developer_Resume.pdf" download>Full Stack Resume</a>
+    <a class="cbtn" href="assets/Huzaifa_AI_Agentic_Developer_Resume.pdf" download>AI Agentic Resume</a>
+  </div>
+  <footer>
+    <span>&copy; 2026 Muhammad Huzaifa Aqeel &middot; Rawalpindi, Pakistan, working worldwide</span>
+    <nav><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  </footer>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- HERO REVEAL ---------- */
+var hero=document.getElementById('hero'),figure=document.getElementById('figure'),
+    front=document.getElementById('front'),canvas=document.getElementById('reveal'),
+    cursor=document.getElementById('cursor'),hintText=document.getElementById('hintText');
+var ctx=canvas.getContext('2d');
+var mask=document.createElement('canvas'),mctx=mask.getContext('2d');
+var buf=document.createElement('canvas'),bctx=buf.getContext('2d');
+var back=new Image();back.src='assets/hero-back.webp';
+var backReady=false,frontReady=false;
+back.onload=function(){backReady=true;};
+function markFront(){frontReady=true;canvas.classList.add('ready');}
+if(front.complete&&front.naturalWidth)markFront();else front.addEventListener('load',markFront);
+var touchMQ=window.matchMedia('(hover: none), (pointer: coarse)'),coarse=false;
+function syncTouch(){coarse=touchMQ.matches;hintText.textContent=coarse?'Drag to suit up':'Move your cursor to suit up';}
+syncTouch();
+if(touchMQ.addEventListener)touchMQ.addEventListener('change',syncTouch);
+var W=0,H=0,dpr=1;
+function resize(){
+  var r=figure.getBoundingClientRect();
+  dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;
+  [canvas,mask,buf].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);});
+}
+resize();window.addEventListener('resize',resize);
+var LIFE=1100,stamps=[],last=null,lastMove=0,autoT=0,lastAuto=null;
+function addStamp(x,y,now){
+  var base=Math.max(W,260)*(coarse?0.15:0.12);
+  var n=3+Math.floor(Math.random()*3),lobes=[];
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2,d=Math.random()*base*0.45;
+    lobes.push({dx:Math.cos(a)*d,dy:Math.sin(a)*d,r:base*(0.45+Math.random()*0.55)});
+  }
+  stamps.push({x:x,y:y,t:now,lobes:lobes});
+}
+function pointerTo(clientX,clientY,now){
+  var r=figure.getBoundingClientRect();
+  var x=clientX-r.left,y=clientY-r.top;
+  if(last){
+    var dx=x-last.x,dy=y-last.y,dist=Math.hypot(dx,dy);
+    var step=Math.max(W,260)*0.04;
+    var count=Math.min(40,Math.floor(dist/step));
+    for(var i=1;i<=count;i++)addStamp(last.x+dx*i/(count+1),last.y+dy*i/(count+1),now);
+  }
+  addStamp(x,y,now);last={x:x,y:y};lastMove=now;
+}
+hero.addEventListener('pointermove',function(e){
+  pointerTo(e.clientX,e.clientY,performance.now());
+  cursor.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+  cursor.classList.add('on');
+});
+hero.addEventListener('pointerdown',function(e){pointerTo(e.clientX,e.clientY,performance.now());});
+hero.addEventListener('pointerleave',function(){last=null;cursor.classList.remove('on');});
+function autoWander(now){
+  if(now-lastMove<2500)return;
+  autoT+=0.016;
+  var x=W*(0.5+Math.sin(autoT*1.3)*0.28),y=H*(0.32+Math.sin(autoT*0.9+1)*0.22);
+  if(!lastAuto||Math.hypot(x-lastAuto.x,y-lastAuto.y)>W*0.02){addStamp(x,y,now);lastAuto={x:x,y:y};}
+}
+function drawCover(c,img){
+  var cw=c.canvas.width,ch=c.canvas.height;
+  var s=Math.max(cw/img.naturalWidth,ch/img.naturalHeight);
+  var w=img.naturalWidth*s,h=img.naturalHeight*s;
+  c.drawImage(img,(cw-w)/2,ch-h,w,h);
+}
+function frame(now){
+  if(coarse)autoWander(now);
+  stamps=stamps.filter(function(s){return now-s.t<LIFE;});
+  mctx.setTransform(dpr,0,0,dpr,0,0);
+  mctx.clearRect(0,0,W,H);
+  mctx.fillStyle='#000';
+  stamps.forEach(function(s){
+    var k=1-(now-s.t)/LIFE;
+    var scale=k<0.75?k/0.75:1;
+    s.lobes.forEach(function(l){
+      mctx.beginPath();
+      mctx.arc(s.x+l.dx*scale,s.y+l.dy*scale,l.r*Math.pow(scale,0.8),0,Math.PI*2);
+      mctx.fill();
+    });
+  });
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.globalCompositeOperation='source-over';
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(frontReady)drawCover(ctx,front);
+  if(stamps.length){
+    ctx.globalCompositeOperation='destination-out';
+    ctx.drawImage(mask,0,0);
+    ctx.globalCompositeOperation='source-over';
+    if(backReady){
+      bctx.setTransform(1,0,0,1,0,0);
+      bctx.globalCompositeOperation='source-over';
+      bctx.clearRect(0,0,buf.width,buf.height);
+      bctx.drawImage(mask,0,0);
+      bctx.globalCompositeOperation='source-in';
+      drawCover(bctx,back);
+      ctx.drawImage(buf,0,0);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- NAV ---------- */
+var nav=document.getElementById('nav');
+function onNav(){nav.classList.toggle('scrolled',window.scrollY>40);}
+
+/* ---------- SCROLL MARQUEE ---------- */
+var smq=document.getElementById('scrollMq'),smq1=document.getElementById('smq1'),smq2=document.getElementById('smq2');
+function onMq(){
+  var offset=(window.scrollY-smq.offsetTop+window.innerHeight)*0.3;
+  smq1.style.transform='translateX('+(offset-200)+'px)';
+  smq2.style.transform='translateX('+(-(offset-200))+'px)';
+}
+
+/* ---------- ABOUT CHAR REVEAL ---------- */
+var aboutText=document.getElementById('aboutText');
+var words=aboutText.textContent.trim().split(/\s+/);
+aboutText.innerHTML=words.map(function(w){
+  return '<span class="w">'+w.split('').map(function(ch){return '<span class="c">'+ch+'</span>';}).join('')+'</span>';
+}).join(' ');
+var chars=aboutText.querySelectorAll('.c');
+function onAbout(){
+  var r=aboutText.getBoundingClientRect(),vh=window.innerHeight;
+  var start=vh*0.8,end=vh*0.2;
+  var p=(start-r.top)/(start-end+r.height);
+  p=Math.max(0,Math.min(1,p));
+  var n=chars.length;
+  for(var i=0;i<n;i++){
+    var cp=Math.max(0,Math.min(1,p*n-i));
+    chars[i].style.opacity=(0.2+0.8*cp).toFixed(3);
+  }
+}
+
+/* ---------- STICKY CARD SCALE ---------- */
+var feats=[].slice.call(document.querySelectorAll('.feat'));
+function onStack(){
+  var vh=window.innerHeight;
+  feats.forEach(function(card,i){
+    if(i===feats.length-1){card.style.transform='scale(1)';return;}
+    var next=feats[i+1].parentElement.getBoundingClientRect();
+    var p=(vh-next.top)/(vh*0.85);
+    p=Math.max(0,Math.min(1,p));
+    var target=1-(feats.length-1-i)*0.03;
+    card.style.transform='scale('+(1-(1-target)*p).toFixed(4)+')';
+  });
+}
+var ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){onNav();onMq();onAbout();onStack();ticking=false;});
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);
+onNav();onMq();onAbout();onStack();
+
+/* ---------- FADE IN ---------- */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-x').forEach(function(el){io.observe(el);});
+
+/* ---------- FILTER ---------- */
+var tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.card');
+tabs.forEach(function(tab){
+  tab.addEventListener('click',function(){
+    tabs.forEach(function(t){t.classList.remove('active');});
+    tab.classList.add('active');
+    var f=tab.dataset.filter;
+    cards.forEach(function(card){
+      var show=f==='all'||card.dataset.cat===f;
+      card.classList.toggle('hide',!show);
+      if(show){card.classList.remove('in');requestAnimationFrame(function(){card.classList.add('in');});}
+    });
+  });
+});
+})();
+</script>
+</body>
+</html>
